@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class Connect</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;background:#eef2f8;
+ color:#172033;height:100vh
+}
+.app{display:flex;height:100vh;max-width:1500px;margin:auto;background:white}
+.sidebar{
+ width:330px;background:#101a30;color:white;
+ display:flex;flex-direction:column;padding:22px
+}
+.brand{font-size:25px;font-weight:bold;margin-bottom:8px}
+.brand span{color:#62a5ff}
+.tagline{color:#9aacc8;font-size:13px;margin-bottom:25px}
+.search{
+ width:100%;padding:13px;border:0;border-radius:10px;
+ background:#202d46;color:white;margin-bottom:22px
+}
+.section{font-size:12px;color:#8193b2;margin:15px 0 10px}
+.person{
+ display:flex;align-items:center;gap:12px;padding:12px;
+ border-radius:12px;cursor:pointer;margin-bottom:5px
+}
+.person:hover,.person.active{background:#243653}
+.avatar{
+ width:43px;height:43px;border-radius:50%;
+ display:flex;align-items:center;justify-content:center;
+ background:#3979ce;font-weight:bold;flex-shrink:0
+}
+.info{flex:1;min-width:0}
+.info strong{display:block;font-size:14px}
+.info small{color:#9aacc8}
+.status{width:9px;height:9px;background:#35d399;border-radius:50%}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{
+ height:78px;border-bottom:1px solid #e8edf4;
+ display:flex;align-items:center;padding:0 25px;gap:13px
+}
+.topbar h3{margin:0}
+.topbar small{color:#8491a5}
+.top-actions{margin-left:auto;color:#55749d;font-size:13px}
+.messages{
+ flex:1;padding:25px;overflow-y:auto;
+ background:linear-gradient(#f8faff,#f1f5fb)
+}
+.date{text-align:center;color:#9aa6b8;font-size:12px;margin:15px}
+.message{display:flex;margin:18px 0;gap:10px;align-items:flex-end}
+.message.mine{justify-content:flex-end}
+.bubble{
+ max-width:70%;padding:13px 16px;border-radius:16px;
+ background:white;box-shadow:0 3px 12px #1720330b;
+ line-height:1.5;font-size:14px
+}
+.mine .bubble{background:#2563eb;color:white;border-bottom-right-radius:4px}
+.message:not(.mine) .bubble{border-bottom-left-radius:4px}
+.time{font-size:10px;opacity:.65;display:block;text-align:right;margin-top:5px}
+.composer{
+ display:flex;gap:10px;padding:17px 22px;
+ border-top:1px solid #e8edf4;background:white
+}
+.composer input{
+ flex:1;min-width:0;padding:14px;border:1px solid #dce4ef;
+ border-radius:12px;outline:none;font-size:14px
+}
+.send{
+ border:0;background:#2563eb;color:white;
+ padding:0 22px;border-radius:12px;cursor:pointer;font-weight:bold
+}
+.tool{
+ border:0;background:#edf3fc;color:#3979ce;
+ border-radius:10px;padding:12px;cursor:pointer
+}
+.welcome{
+ margin:auto;text-align:center;padding:25px;color:#718096
+}
+.welcome h1{color:#172033}
+@media(max-width:650px){
+ .sidebar{width:85px;padding:12px 8px}
+ .brand{font-size:15px;text-align:center}
+ .tagline,.search,.section,.info,.status{display:none}
+ .person{justify-content:center;padding:10px 0}
+ .avatar{width:45px;height:45px}
+ .topbar{padding:0 13px}
+ .messages{padding:12px}
+ .composer{padding:12px 8px;gap:6px}
+ .send{padding:0 13px}
+ .top-actions{font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="sidebar">
+  <div class="brand">CLASS <span>CONNECT</span></div>
+  <div class="tagline">Old friends. New memories.</div>
+  <input class="search" placeholder="Search classmates...">
+
+  <div class="section">YOUR CHATS</div>
+
+  <div class="person active" onclick="openChat('Alex','A')">
+   <div class="avatar">A</div>
+   <div class="info"><strong>Alex</strong><small>Hey bro! 👋</small></div>
+   <div class="status"></div>
+  </div>
+
+  <div class="person" onclick="openChat('Sarah','S')">
+   <div class="avatar" style="background:#a45bc5">S</div>
+   <div class="info"><strong>Sarah</strong><small>See you soon!</small></div>
+  </div>
+
+  <div class="section">GROUP CHATS</div>
+
+  <div class="person" onclick="openChat('Class of 2020','C')">
+   <div class="avatar" style="background:#168b80">2020</div>
+   <div class="info"><strong>Class of 2020</strong><small>Our memories 😂</small></div>
+  </div>
+
+  <div class="person" onclick="openChat('Old School Friends','O')">
+   <div class="avatar" style="background:#c17b38">OS</div>
+   <div class="info"><strong>Old School Friends</strong><small>12 members</small></div>
+  </div>
+ </aside>
+
+ <main class="main">
+  <header class="topbar">
+   <div class="avatar" id="chatAvatar">A</div>
+   <div>
+    <h3 id="chatName">Alex</h3>
+    <small id="chatStatus">Online</small>
+   </div>
+   <div class="top-actions">🔒 Private demo</div>
+  </header>
+
+  <section class="messages" id="messages">
+   <div class="date">TODAY</div>
+   <div class="message">
+    <div class="bubble">Yo! It's been so long 😂<span class="time">10:30 AM</span></div>
+   </div>
+   <div class="message mine">
+    <div class="bubble">I know bro! How have you been?<span class="time">10:31 AM</span></div>
+   </div>
+   <div class="message">
+    <div class="bubble">We should all meet again someday!<span class="time">10:32 AM</span></div>
+   </div>
+  </section>
+
+  <form class="composer" onsubmit="sendMessage(event)">
+   <button type="button" class="tool" onclick="document.getElementById('file').click()">📎</button>
+   <input type="file" id="file" accept="image/*,video/*" hidden onchange="showFile(this)">
+   <input id="messageInput" placeholder="Write a message..." autocomplete="off">
+   <button class="send" type="submit">Send ➤</button>
+  </form>
+ </main>
+</div>
+
+<script>
+let currentChat="Alex";
+
+function openChat(name,letter){
+ currentChat=name;
+ document.getElementById("chatName").textContent=name;
+ document.getElementById("chatAvatar").textContent=letter;
+ document.getElementById("chatStatus").textContent=
+ name.includes("Class")||name.includes("Friends")?"Group conversation":"Online";
+
+ document.querySelectorAll(".person").forEach(p=>p.classList.remove("active"));
+ event.currentTarget.classList.add("active");
+
+ const messages=document.getElementById("messages");
+ messages.innerHTML='<div class="welcome"><h1>'+name+'</h1><p>Your conversation starts here.</p></div>';
+}
+
+function sendMessage(e){
+ e.preventDefault();
+ const input=document.getElementById("messageInput");
+ const value=input.value.trim();
+ if(!value)return;
+
+ const messages=document.getElementById("messages");
+ const welcome=messages.querySelector(".welcome");
+ if(welcome)welcome.remove();
+
+ const div=document.createElement("div");
+ div.className="message mine";
+ const bubble=document.createElement("div");
+ bubble.className="bubble";
+ bubble.textContent=value;
+ const time=document.createElement("span");
+ time.className="time";
+ time.textContent="Just now";
+ bubble.appendChild(time);
+ div.appendChild(bubble);
+ messages.appendChild(div);
+ input.value="";
+ messages.scrollTop=messages.scrollHeight;
+}
+
+function showFile(input){
+ if(!input.files.length)return;
+ const file=input.files[0];
+ const messages=document.getElementById("messages");
+ const div=document.createElement("div");
+ div.className="message mine";
+ const bubble=document.createElement("div");
+ bubble.className="bubble";
+ bubble.textContent="📎 Selected: "+file.name+" (demo only)";
+ div.appendChild(bubble);
+ messages.appendChild(div);
+}
+</script>
+</body>
+</html>
